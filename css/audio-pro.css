@@ -1,0 +1,11 @@
+/* Audio Studio page + theme colors */
+body.sx-theme-violet{--sx-red:#a855f7}body.sx-theme-cyan{--sx-red:#00c8ff}body.sx-theme-gold{--sx-red:#e8ae36}
+.ap-card{background:#121820;border:1px solid #394352;border-radius:12px;padding:10px;margin:10px 0}
+.ap-card h4{margin:0 0 8px;font-size:11px;letter-spacing:1px;color:var(--sx-red)}
+.ap-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.ap-row>*{flex:1;min-width:90px}.ap-row label{flex:2;color:#bac4d2;font-size:11px}
+.ap-row button,.ap-card select,.ap-card input[type=range]{width:100%}
+.ap-card button{background:#171c24;color:#fff;border:1px solid #424957;border-radius:8px;padding:9px}
+.ap-card button.ok{border-color:#22c55e;color:#86efac}.ap-card button.bad{border-color:#ef4444;color:#fca5a5}
+.ap-meter{height:8px;background:#0b0e13;border-radius:4px;overflow:hidden}.ap-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transition:width .1s}
+.ap-sm{font-size:10px;color:#9aa4b2;line-height:1.5}

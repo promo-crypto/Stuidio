@@ -1,0 +1,38 @@
+/* PRO THEME + device layout (loaded last) */
+[hidden]{display:none!important}
+:root{--bg:#090a0d;--p:#0f1115;--p2:#14171c;--p3:#1c2027;--ln:#252a33;--tx:#e9edf2;--mu:#8590a0;--sx-red:#ff1d3d}
+html,body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+.app{min-height:100dvh}
+.top{background:#0c0e12;border-bottom:1px solid var(--ln);min-height:56px;gap:10px}
+.logo .lg{width:34px;height:34px;filter:drop-shadow(0 0 8px #ff1d3d44);transition:none}.logo:hover .lg{transform:none}
+.logo{font-size:17px;letter-spacing:2px;font-weight:800}.logo b{color:var(--sx-red);-webkit-text-fill-color:var(--sx-red)}
+.bdg.beta{background:linear-gradient(135deg,var(--sx-red),#8d0a20);color:#fff}
+.box,.bar,.card,#sx-bottom-mixer{background:var(--p);border:1px solid var(--ln);box-shadow:none;border-radius:12px}
+button,.btn{background:var(--p3);box-shadow:none;border:1px solid #2d333d;border-radius:9px}
+button:hover,.btn:hover{background:#242a33;transform:none}
+.pri,.go{background:linear-gradient(135deg,var(--sx-red),#a50c26)!important;color:#fff!important;border:0!important}.pri::after{display:none}
+.on2{background:#2a1015!important;border-color:var(--sx-red)!important;color:#fff!important}
+.sc{background:var(--p2);border:1px solid var(--ln);box-shadow:none;border-radius:10px}.sc:hover{transform:none;background:var(--p3)}
+.sc.ed{border-color:#cfd6df;box-shadow:none}.sc.lv,.sc.ed.lv{border-color:var(--sx-red);box-shadow:0 0 0 1px var(--sx-red)}
+.pane.g .scr{border-color:var(--sx-red);box-shadow:0 0 14px #ff1d3d33}.pane.p .scr{border-color:#6b7482;box-shadow:none}
+#splash img{width:96px;height:96px;filter:drop-shadow(0 0 20px #ff1d3d55);animation:lz 1.2s var(--ez) both}
+#sx-dock{bottom:calc(10px + env(safe-area-inset-bottom))}
+#sx-dock button{background:#12151a;border:1px solid #2d333d;border-radius:10px;padding:9px 12px}
+#sx-dock .sx-hot{background:linear-gradient(135deg,var(--sx-red),#a50c26);border:0}
+/* floating tool windows */
+.sx-float{background:transparent!important;pointer-events:none;align-items:flex-start!important;justify-content:flex-end!important;padding:0!important}
+.sx-float>.sx-sheet,.sx-float>.sx-editor-card{pointer-events:auto;position:fixed;right:10px;top:64px;width:min(340px,92vw)!important;max-height:64vh!important;border-radius:14px;box-shadow:0 14px 50px #000c;background:#0f1218;border:1px solid #333b47}
+.sx-float .sx-grid{grid-template-columns:1fr 1fr}
+/* OBS style meters */
+.sx-meter{position:relative;flex:1 0 100%;height:9px;border-radius:2px;background:linear-gradient(90deg,#22c55e 0 62%,#eab308 62% 86%,#ef4444 86%);overflow:hidden}
+.sx-meter i{position:absolute;right:0;top:0;bottom:0;width:100%;background:#07090c;opacity:.93}
+.sx-meter b{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0}
+#sx-bottom-mixer .sx-mix{flex-wrap:wrap;row-gap:3px}
+#sx-bottom-mixer button.on{border-color:#22c55e;color:#86efac}
+/* edit panel works on phones/tablets: slide-over instead of hidden */
+@media (max-width:950px) and (orientation:landscape){
+ .main.open{grid-template-columns:150px minmax(0,1fr)!important}
+ .main.open #dr{display:flex!important;position:fixed;right:0;top:0;bottom:0;width:min(330px,56vw);max-height:none;z-index:60;border-radius:0;box-shadow:-12px 0 40px #000c}}
+@media (max-width:699px) and (orientation:portrait){
+ .main.open #dr{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;height:58vh;max-height:none;z-index:60;border-radius:16px 16px 0 0;box-shadow:0 -12px 40px #000c}}
+.sl{grid-auto-rows:min-content}.sc{aspect-ratio:auto!important;min-height:58px}

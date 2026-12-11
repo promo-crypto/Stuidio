@@ -1,0 +1,26 @@
+
+:root{--sx-ac:var(--sx-red);--sx-glow:0 0 18px #ff183855}
+body.sx-theme-violet{--rd:#a855f7;--ac:#b68cff}
+body.sx-theme-cyan{--rd:#00c8ff;--ac:#79e4ff}
+body.sx-theme-gold{--rd:#e8ae36;--ac:#f5d78a}
+#sx-dock{position:fixed;z-index:9998;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:min(96vw,520px)}
+#sx-dock button,.sx-modal button{border:1px solid #3b414b;background:#15191f;color:#f4f6fa;border-radius:12px;padding:10px 12px;font:600 12px system-ui;box-shadow:0 5px 20px #0008}
+#sx-dock button:active,.sx-modal button:active{transform:scale(.97)}
+#sx-dock .sx-hot,.sx-modal .sx-hot{background:linear-gradient(135deg,var(--sx-red),#a50024);border-color:#ff536a}
+.sx-modal{position:fixed;z-index:10000;inset:0;background:#030509d9;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.sx-modal.open{display:flex}
+.sx-sheet{width:min(760px,100%);max-height:84vh;overflow:auto;background:#10141b;border:1px solid #343b48;border-radius:20px;padding:16px;box-shadow:0 20px 70px #000b}
+.sx-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sx-head strong{font-size:16px}
+.sx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sx-tile{min-height:76px;text-align:left!important;display:flex;flex-direction:column;gap:5px}
+.sx-tile small{color:#aab3c2;font-weight:400}
+.sx-note{font-size:11px;color:#aab3c2;line-height:1.5;margin:12px 0}
+.sx-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sx-row select,.sx-row input{background:#0b0e13;color:white;border:1px solid #424a56;border-radius:9px;padding:9px;min-width:0}
+.sx-glitch{animation:sxGlitch .42s steps(2,end) 1!important;filter:saturate(1.7) contrast(1.2)}
+@keyframes sxGlitch{0%{transform:translate(0);clip-path:inset(0)}15%{transform:translate(-3px,1px);clip-path:inset(12% 0 68%)}30%{transform:translate(4px,-1px);clip-path:inset(55% 0 20%)}45%{transform:translate(-2px,2px);clip-path:inset(25% 0 50%)}60%{transform:translate(2px,0);clip-path:inset(72% 0 5%)}100%{transform:none;clip-path:inset(0)}}
+#sx-brandmark{width:25px;height:25px;object-fit:contain;vertical-align:middle;margin-right:5px}
+.sx-platform{display:inline-flex;align-items:center;gap:8px}
+.sx-platform b{font-size:11px;letter-spacing:.2px}
+@media(max-width:600px){#sx-dock{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));justify-content:center}#sx-dock button{padding:9px 10px}.sx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

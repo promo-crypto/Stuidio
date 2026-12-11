@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#07080a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest">
+<title>STREAMX STUDIO</title>
+<link rel="stylesheet" href="css/base.css">
+
+<link rel="stylesheet" href="css/overlays-effects.css">
+
+
+<link rel="stylesheet" href="css/menu-settings.css">
+
+<link rel="stylesheet" href="css/layout-finish.css">
+<link rel="stylesheet" href="css/audio-pro.css">
+<link rel="stylesheet" href="css/theme-pro.css">
+<link rel="stylesheet" href="css/obs-mixer.css">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<div id="splash"><img src="logo.svg" alt=""><div class="nm">STREAMX STUDIO</div><small>PRODUCTION STUDIO</small><div class="sbar"><i></i></div></div>
+<div class="app">
+ <div class="rot">Tip: rotate to landscape for the full studio view</div>
+ <div class="top">
+  <div class="logo"><img class="lg" src="logo.svg" alt=""><span>STREAM<b>X</b></span></div><input type="file" id="lgf" accept="image/*" style="display:none"><span class="bdg beta">PRO STUDIO</span><span id="bdg" class="bdg">OFFLINE</span><span id="shb" class="bdg sh" style="display:none">SHIELD</span>
+  <button id="sx-menu-btn" aria-label="Open studio menu" title="Studio Menu">☰</button><div class="stats"><span>⏱ <b id="tm">00:00:00</b></span></div>
+ </div>
+  <div class="main" id="main">
+  <div class="box"><div class="bh"><span>SCENES</span><span id="cnt"></span></div><div class="sl" id="sl"></div></div>
+  <div class="ctr">
+   <div class="mon">
+    <div class="pane p"><div class="lb"><span>PREVIEW · EDITING</span><span style="display:flex;align-items:center;gap:6px"><span id="pn"></span><button class="mb" id="mpv" title="Listen to Preview">🔇</button></span></div><div style="position:relative"><div class="scr" id="pv"></div><div id="hnd"></div></div></div>
+    <div class="pane g"><div class="lb pr"><span>PROGRAM · LIVE</span><span style="display:flex;align-items:center;gap:6px"><span id="gn"></span><button class="mb" id="mpg" title="Listen to Program">🔇</button></span></div><div class="scr"><div id="pg" style="position:absolute;inset:0"></div><div id="ov"></div><div id="cov" class="cvr"></div></div></div>
+   </div>
+   <div class="bar">
+    <button class="pri big" id="bsend">▶ SEND TO LIVE</button><button class="dng" id="bcut">CUT</button>
+    <select id="fx" style="width:auto"><option>fade</option><option>slide</option><option>zoom</option><option>wipe</option><option>blur</option><option>iris</option><option>curtain</option><option>flip</option><option>spin</option><option>glitch</option></select>
+    <select id="dur" style="width:auto"><option value="300">0.3s</option><option value="500" selected>0.5s</option><option value="800">0.8s</option><option value="1200">1.2s</option></select>
+    <input type="range" id="tbar" min="0" max="100" value="0" title="T-bar">
+   </div>
+   <div class="acts" id="acts"></div>
+   <div id="sx-bottom-mixer">
+    <span class="sx-master">♫ LIVE MIXER</span>
+    <div class="sx-mix"><span>Master</span><input id="sx-master-vol" type="range" min="0" max="100" value="80"><b id="sx-master-val">80%</b></div>
+    <div class="sx-mix"><span>Mic</span><input id="sx-mic-vol" type="range" min="0" max="100" value="75"><b id="sx-mic-val">75%</b></div>
+    <div class="sx-mix"><span>Game</span><input id="sx-game-vol" type="range" min="0" max="100" value="70"><b id="sx-game-val">70%</b></div>
+    <div class="sx-mix"><span>Music</span><input id="sx-music-vol" type="range" min="0" max="100" value="50"><b id="sx-music-val">50%</b></div>
+    <button id="sx-mixer-edit">⚙ Customize</button>
+   </div>
+  </div>
+  <div class="box" id="dr"><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div></div>
+ </div>
+</div>
+<div id="game"><div class="sx-game-hint">GAME / SHARE MODE · STREAMX remains active</div><div>🎮<br><b>Share / Game Mode</b><br>STREAMX Studio controls stay available in this preview mode.<br>Tap the bubble for chat, live preview, scenes and shield.</div>
+ <div id="bub">🎛</div>
+ <div id="mini"><div class="lb"><span>LIVE MINI PREVIEW</span><button id="mclose">✕</button></div><div class="scr" id="mprev" style="margin-bottom:6px"></div><div class="chat" id="mc"></div><div class="f"><input type="text" id="mi" placeholder="Message…"><button id="ms" style="flex:0 0 54px">Send</button></div><div class="pills" id="mnp"></div><div class="pills"><button id="mmic">Mic</button><button id="msh">Shield</button><button id="mex">Exit</button></div></div>
+</div>
+
+<div class="sx-editor-modal" id="sx-url-modal">
+ <div class="sx-editor-card">
+  <h3>↗ Add Web Link Overlay</h3>
+  <label>HTTPS URL<input id="sx-url-value" type="url" placeholder="https://your-channel-or-sponsor-page.com"></label>
+  <label>Overlay name<input id="sx-url-name" type="text" placeholder="Channel link / Sponsor page"></label>
+  <div class="sx-editor-actions"><button id="sx-url-cancel">Cancel</button><button class="save" id="sx-url-add">Add to PGM</button></div>
+  <p class="sx-muted">কিছু ওয়েবসাইট নিরাপত্তার কারণে iframe embed বন্ধ রাখে। সেক্ষেত্রে URL card/QR overlay ব্যবহার করো। শুধু নিজের বা অনুমোদিত URL যোগ করো।</p>
+ </div>
+</div>
+<div id="toast"></div>
+<div class="sx-menu-shade" id="sx-menu-shade">
+ <aside class="sx-menu">
+  <div class="sx-menu-head"><strong>☰ STREAMX CONTROL CENTER</strong><button id="sx-menu-close">✕</button></div>
+  <div class="sx-menu-section"><h4>STREAM DESTINATIONS</h4>
+   <div class="sx-menu-grid">
+    <button data-sx-tab="stream">▶ YouTube<small>Add channel / RTMP</small></button>
+    <button data-sx-tab="stream">f Facebook<small>Live Producer</small></button>
+    <button data-sx-tab="stream">♪ TikTok<small>Live destination</small></button>
+    <button data-sx-tab="stream">▣ Twitch<small>Stream key setup</small></button>
+   </div>
+  </div>
+  <div class="sx-menu-section"><h4>PRODUCTION EDITORS</h4>
+   <div class="sx-menu-grid">
+    <button data-sx-tab="scene">▤ Scenes & Sources<small>Switch and edit scenes</small></button>
+    <button data-sx-tab="ovl">▣ Overlay Library<small>Add / lock / position</small></button><button id="sx-add-url">↗ Web Link Overlay<small>Add channel / sponsor URL to PGM</small></button>
+    <button id="sx-open-sound">♫ Sound FX Editor<small>Choose sound and volume</small></button>
+    <button data-sx-tab="audio">🎚 Audio Mixer<small>Master / Mic / Game / Music</small></button>
+    <button data-sx-tab="chat">▤ Live Comments<small>View and moderate chat</small></button>
+    <button data-sx-tab="live">⚙ Stream Details<small>Title / description / thumbnail</small></button>
+   </div>
+  </div>
+  <div class="sx-menu-section"><h4>VIDEO QUALITY</h4>
+   <div class="sx-fieldrow">
+    <label>Resolution<select id="sx-resolution"><option>720p</option><option selected>1080p</option><option>1440p</option><option>4K</option></select></label>
+    <label>Frame Rate<select id="sx-fps"><option>30 fps</option><option selected>60 fps</option></select></label>
+   </div>
+   <div class="sx-fieldrow">
+    <label>Video Bitrate<select id="sx-bitrate"><option>2500 kbps</option><option>4500 kbps</option><option selected>6000 kbps</option><option>8000 kbps</option><option>12000 kbps</option></select></label>
+    <label>Audio Quality<select id="sx-audio-quality"><option>128 kbps</option><option selected>160 kbps</option><option>192 kbps</option><option>320 kbps</option></select></label>
+   </div>
+   <p class="sx-muted">এই সেটিংগুলো UI profile হিসেবে সেভ হবে। বাস্তব encoder quality প্রয়োগ করতে Native Streaming Engine সংযুক্ত করতে হবে।</p>
+  </div>
+  <div class="sx-menu-section"><h4>THEME</h4><div class="sx-menu-grid">
+   <button data-sx-theme="red">🔴 Cyber Red</button><button data-sx-theme="violet">🟣 Violet Pro</button>
+   <button data-sx-theme="cyan">🔵 Neon Cyan</button><button data-sx-theme="gold">🟡 Gold Elite</button>
+  </div></div>
+  <div class="sx-menu-section"><h4>STREAM SESSION</h4>
+   <div class="sx-menu-grid"><button data-sx-tab="stream">📡 Destinations & Keys</button><button data-sx-tab="chat">💬 Comments & Moderation</button></div>
+   <p class="sx-muted">Stream key গোপন রাখো। Public screenshot বা share করা যাবে না।</p>
+  </div>
+  <button class="sx-save" id="sx-save-settings" style="width:100%">Save Studio Settings</button>
+ </aside>
+</div>
+<div class="sx-editor-modal" id="sx-sound-modal">
+ <div class="sx-editor-card">
+  <h3>♫ Sound FX Customizer</h3>
+  <label>Sound Effect<select id="sx-sound-type"><option value="glitch">Glitch Zap</option><option value="bell">YouTube-style Alert Bell</option><option value="level">Level Up</option><option value="subscribe">Subscribe Chime</option><option value="victory">Victory Fanfare</option><option value="impact">Impact Hit</option><option value="horn">Hype Horn</option></select></label>
+  <label>Effect Volume <input id="sx-sound-volume" type="range" min="0" max="100" value="70"><span id="sx-sound-volume-label">70%</span></label>
+  <label>Effect Duration <select id="sx-sound-duration"><option value="0.25">0.25 sec</option><option value="0.5">0.5 sec</option><option value="1" selected>1 sec</option><option value="2">2 sec</option><option value="3">3 sec</option></select></label>
+  <label>Trigger<select id="sx-sound-trigger"><option>Manual Play</option><option>On Scene Change</option><option>On Glitch Animation</option><option>On New Follower (when event integration is connected)</option><option>On Subscribe (when event integration is connected)</option></select></label>
+  <div class="sx-editor-actions"><button id="sx-sound-test">▶ Preview Sound</button><button id="sx-sound-close">Close</button><button class="save" id="sx-sound-save">Save Sound Preset</button></div>
+  <p class="sx-menu-muted">YouTube Alert Bell is an original generated tone preview, not a copied YouTube trademark sound.</p>
+ </div>
+</div>
+
+
+<script src="js/core.js"></script>
+
+<div id="sx-dock" aria-label="STREAMX quick tools">
+ <button class="sx-hot" id="sx-overlays">＋ Overlays</button>
+ <button id="sx-effects">✦ Effects</button>
+ <button id="sx-sounds">♫ Sound FX</button>
+ <button id="sx-themes" hidden>◐ Theme</button>
+ <button id="sx-stream" hidden>● Stream</button>
+</div>
+<div class="sx-modal" id="sx-modal" role="dialog" aria-modal="true">
+ <div class="sx-sheet">
+  <div class="sx-head"><strong id="sx-title">STREAMX Studio Tools</strong><button id="sx-close">✕ Close</button></div>
+  <div id="sx-content"></div>
+ </div>
+</div>
+
+
+<script src="js/overlays-effects.js"></script>
+
+
+<script src="js/menu-settings.js"></script>
+
+<script src="js/layout-finish.js"></script>
+<script src="js/audio-pro.js"></script>
+<script src="js/meters.js"></script>
+<script src="js/floating.js"></script>
+</body>
+</html>
